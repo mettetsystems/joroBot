@@ -1,0 +1,35 @@
+[project]
+name = "jorobot"
+version = "0.0.1"
+description = "JoroBot: an agentic harness for assisted self-improvement across sessions"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+# LangGraph (MIT) runs one idle session. The JSON ledger is the memory that
+# survives a model swap; the graph library is the runner, not the store.
+ledger = ["langgraph>=0.2"]
+# Local diagnosis and LoRA hot-swap. Licenses: torch BSD-3; transformers,
+# peft, safetensors, and accelerate Apache-2.0.
+local = [
+    "torch>=2.4",
+    "transformers>=4.46",
+    "peft>=0.13",
+    "safetensors>=0.4",
+    "accelerate>=1.0",
+]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["jorobot*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

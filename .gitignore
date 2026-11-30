@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+
+# JoroBot runtime data (ledger snapshots, LoRA store, session transcripts)
+data/
